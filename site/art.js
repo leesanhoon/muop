@@ -145,5 +145,21 @@
     return '<g class="poop" data-i="' + i + '" transform="translate(' + x + ' ' + y + ') scale(1.4)"><path d="M-10 0 q0 -8 10 -8 q-4 -6 3 -10 q8 3 4 10 q10 0 10 8 z" fill="#8a5a33"/><circle cx="-1" cy="-6" r="1.4" fill="#fff"/><circle cx="5" cy="-6" r="1.4" fill="#fff"/></g>';
   }
 
-  window.MuopArt = { cat: cat, box: box, poop: poop, C: C };
+  /* Ảnh nhân vật vẽ sẵn (img/<bộ>-<tâm trạng>.webp). SPRITES do tools/build_sprites.py ghi ra sprites.js. */
+  var SP = window.MUOP_SPRITES || { sets: [], room: false };
+  var MOOD_IMG = { happy: 'happy', ok: 'ok', hungry: 'sad', sad: 'sad', sick: 'sad', sleep: 'sleep' };
+  function spriteSet(stage, form) {
+    if (stage === 'adult' && form && SP.sets.indexOf(form) >= 0) return form;
+    return SP.sets.indexOf('kitten') >= 0 ? 'kitten' : '';
+  }
+  function sprite(opts) {
+    var set = spriteSet(opts.stage, opts.form);
+    if (!set) return '';
+    var m = MOOD_IMG[opts.mood] || 'ok';
+    return '<img class="sprite sp-' + opts.stage + (opts.sick ? ' sick' : '') + '" src="img/' + set + '-' + m + '.webp?v=' + SP.v + '" alt="" draggable="false">' +
+      (opts.sick ? '<svg class="sick-badge" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#fff" stroke="#3b2a20" stroke-width="3"/><path d="M14 20 h12 M20 14 v12" stroke="#e53935" stroke-width="5" stroke-linecap="round"/></svg>' : '') +
+      (opts.mood === 'sleep' ? '<svg class="zzz" viewBox="0 0 60 60"><text x="10" y="40">z</text><text x="28" y="24">Z</text></svg>' : '');
+  }
+
+  window.MuopArt = { cat: cat, box: box, poop: poop, C: C, sprite: sprite, spriteSet: spriteSet, SP: SP };
 })();

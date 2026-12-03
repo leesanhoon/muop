@@ -39,9 +39,12 @@
   /* ---------- Cảnh ban công ---------- */
   function room() {
     var s = game.state, night = game.isNight(), d = s.decor, season = game.season();
+    var useImg = Art.SP.room;
+    $('stage').style.backgroundImage = useImg ? 'url(img/room-' + (night ? 'night' : 'day') + '.webp?v=' + Art.SP.v + ')' : '';
     var sky = night ? '<rect x="40" y="26" width="150" height="120" fill="#24345e"/><circle cx="160" cy="54" r="12" fill="#fff6c8"/><circle cx="80" cy="50" r="1.6" fill="#fff"/><circle cx="110" cy="80" r="1.4" fill="#fff"/><circle cx="62" cy="96" r="1.2" fill="#fff"/>'
       : '<rect x="40" y="26" width="150" height="120" fill="#bfe3f2"/><circle cx="160" cy="54" r="14" fill="#ffd54f"/><ellipse cx="80" cy="66" rx="22" ry="8" fill="#fff"/><ellipse cx="96" cy="60" rx="14" ry="8" fill="#fff"/>';
     var g = '';
+    if (!useImg) {
     g += '<rect width="400" height="310" fill="#f3dcc0"/>';
     g += '<rect y="0" width="400" height="200" fill="#f6e3c9"/>';
     // cửa sổ
@@ -63,6 +66,7 @@
     g += '<rect x="20" y="258" width="70" height="22" rx="6" fill="#4a90d9"/><rect x="26" y="254" width="58" height="10" rx="4" fill="#e8d6a8"/>';
     // chén ăn
     g += '<ellipse cx="320" cy="282" rx="24" ry="8" fill="#e07a3f"/><path d="M296 278 q24 16 48 0 z" fill="#b85a25"/>';
+    }
     // đồ trang trí
     if (d.indexOf('tham') >= 0) g += '<ellipse cx="200" cy="272" rx="108" ry="22" fill="#d9b779" opacity=".95"/><ellipse cx="200" cy="272" rx="80" ry="15" fill="none" stroke="#b8924f" stroke-width="3"/>';
     if (d.indexOf('nem') >= 0) g += '<ellipse cx="200" cy="270" rx="82" ry="20" fill="#6d7fb8"/><ellipse cx="200" cy="266" rx="62" ry="12" fill="#a9b6e0"/>';
@@ -71,7 +75,7 @@
     if (d.indexOf('mai') >= 0 || season === 'tet') g += '<path d="M228 200 h24 l-4 -26 h-16 z" fill="#c62828"/><path d="M240 176 q-6 -40 -26 -60 M240 160 q14 -20 34 -26" stroke="#5d4037" stroke-width="3" fill="none"/><g fill="#f2c200"><circle cx="220" cy="126" r="4"/><circle cx="230" cy="142" r="4"/><circle cx="262" cy="138" r="4"/><circle cx="272" cy="134" r="3"/><circle cx="214" cy="116" r="3"/></g>';
     if (season === 'noel') g += '<g><path d="M30 0 q85 26 170 0" stroke="#2e7d32" stroke-width="4" fill="none"/>' + [50, 80, 110, 140, 170].map(function (x, k) { return '<circle cx="' + x + '" cy="' + (10 + (k % 2) * 4) + '" r="4" fill="' + ['#e53935', '#f2b632', '#4a90d9'][k % 3] + '"/>'; }).join('') + '</g>';
     $('room').innerHTML = g;
-    $('tint').style.opacity = night ? 1 : 0;
+    $('tint').style.opacity = night && !useImg ? 1 : 0;
   }
 
   /* ---------- Vẽ lại trạng thái ---------- */
@@ -102,7 +106,10 @@
     if (key !== lastKey) {
       lastKey = key;
       room();
-      $('cat').innerHTML = s.stage === 'box' ? Art.box() : Art.cat({ stage: s.stage, form: s.form, mood: mood, sick: s.sick });
+      var opt = { stage: s.stage, form: s.form, mood: mood, sick: s.sick };
+      var sp = s.stage === 'box' ? '' : Art.sprite(opt);
+      $('cat').innerHTML = sp || '<svg viewBox="0 0 200 200">' + (s.stage === 'box' ? Art.box() : Art.cat(opt)) + '</svg>';
+      $('cat').className = 'cat' + (sp ? ' has-sprite st-' + s.stage : '');
       var p = '';
       for (var i = 0; i < s.poops; i++) p += Art.poop(i);
       $('poops').innerHTML = p;
@@ -296,7 +303,8 @@
     if (s.form) seen[s.form] = 1;
     var forms = Object.keys(game.FORMS).map(function (k) {
       var f = game.FORMS[k], got = seen[k];
-      return '<div class="form-card' + (got ? '' : ' locked') + '"><svg viewBox="0 0 200 200">' + Art.cat({ stage: 'adult', form: k, mood: 'happy' }) + '</svg><b>' + (got ? f.name : '???') + '</b>' + (got ? f.why.replace('vì ', 'Khi ') : 'Chưa mở khoá') + '</div>';
+      var pic = Art.spriteSet('adult', k) === k ? Art.sprite({ stage: 'adult', form: k, mood: 'happy' }) : '<svg viewBox="0 0 200 200">' + Art.cat({ stage: 'adult', form: k, mood: 'happy' }) + '</svg>';
+      return '<div class="form-card' + (got ? '' : ' locked') + '">' + pic + '<b>' + (got ? f.name : '???') + '</b>' + (got ? f.why.replace('vì ', 'Khi ') : 'Chưa mở khoá') + '</div>';
     }).join('');
     sheet('<h2>Sổ tay nuôi mèo<button class="x" aria-label="Đóng">×</button></h2>' +
       '<ul class="help">' +
