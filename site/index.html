@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mướp — Nuôi mèo ảo</title>
+<meta name="description" content="Nhặt một chú mèo mướp về nuôi ở góc ban công. Mèo sống theo giờ thật, lớn lên theo cách bạn chăm.">
+<meta name="theme-color" content="#fdf3e4">
+<script>if(location.protocol==='http:'&&location.hostname==='muop.tanninh.id.vn')location.replace('https://'+location.host+location.pathname+location.search+location.hash)</script>
+<link rel="preload" href="fonts/be-vietnam-pro-vietnamese-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e07a3f'/%3E%3Cpath d='M14 26 L18 8 L28 18 Z M50 26 L46 8 L36 18 Z' fill='%23fff3e0'/%3E%3Cellipse cx='32' cy='36' rx='20' ry='17' fill='%23fff3e0'/%3E%3Cpath d='M25 23 l2 6 l3 -4 l2 4 l3 -4 l2 6' stroke='%23b85a25' stroke-width='2.5' fill='none' stroke-linejoin='round'/%3E%3Ccircle cx='25' cy='36' r='3' fill='%233b2a20'/%3E%3Ccircle cx='39' cy='36' r='3' fill='%233b2a20'/%3E%3Cpath d='M30 42 h4 l-2 2 z' fill='%23e88a8a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=1796319264">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="logo" aria-label="Mướp">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#e07a3f"/><path d="M14 26 L18 8 L28 18 Z M50 26 L46 8 L36 18 Z" fill="#fff3e0"/><ellipse cx="32" cy="36" rx="20" ry="17" fill="#fff3e0"/><path d="M25 23 l2 6 l3 -4 l2 4 l3 -4 l2 6" stroke="#b85a25" stroke-width="2.5" fill="none" stroke-linejoin="round"/><circle cx="25" cy="36" r="3" fill="#3b2a20"/><circle cx="39" cy="36" r="3" fill="#3b2a20"/><path d="M30 42 h4 l-2 2 z" fill="#e88a8a"/></svg>
+      Mướp
+    </div>
+    <span class="chip" title="Số ngày vào chơi liên tiếp" id="streak">Chuỗi 0 ngày</span>
+    <span class="chip" title="Xu"><i class="coin"></i><span id="coins">0</span></span>
+    <button class="chip icon" id="btnInfo" title="Hướng dẫn và bộ sưu tập">Sổ tay</button>
+  </header>
+
+  <section class="stage" id="stage" aria-label="Góc ban công">
+    <svg id="room" viewBox="0 0 400 310" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="night-tint" id="tint"></div>
+    <svg class="cat" id="cat" viewBox="0 0 200 200" role="img" aria-label="Mèo"></svg>
+    <svg id="poops" viewBox="0 0 400 310" preserveAspectRatio="xMidYMid slice" style="pointer-events:none"></svg>
+    <div class="bubble" id="bubble">Meo~</div>
+    <div class="season" id="season" hidden></div>
+  </section>
+
+  <aside class="panel">
+    <div class="who"><h1 id="name">Mướp</h1><span class="sub" id="stageTxt"></span></div>
+    <div class="stats" id="stats"></div>
+    <div class="grow" id="grow"></div>
+    <div class="actions" id="actions"></div>
+    <div class="log" id="log"></div>
+  </aside>
+  <div class="foot">Bản thử nghiệm · Dữ liệu lưu trên trình duyệt của bạn · <a href="#" id="btnReset" style="color:inherit">Nuôi lại từ đầu</a></div>
+</div>
+
+<div class="sheet-bg" id="sheetBg"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+
+<div class="mg" id="mg">
+  <div class="mg-head"><h3 id="mgTitle">Mini-game</h3><span class="chip" id="mgScore">0 điểm</span><span class="chip" id="mgTime">25s</span><button class="chip icon" id="mgQuit">Thoát</button></div>
+  <div class="mg-area" id="mgArea"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="game.js?v=1796319264"></script>
+<script src="art.js?v=1796319264"></script>
+<script src="minigames.js?v=1796319264"></script>
+<script src="ui.js?v=1796319264"></script>
+</body>
+</html>
