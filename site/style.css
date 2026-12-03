@@ -35,6 +35,10 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .stage .cat{position:absolute;left:50%;bottom:6%;width:min(50%,420px);transform:translateX(-50%);cursor:pointer;overflow:visible}
 .stage .cat>svg{width:100%;display:block;overflow:visible}
 .stage{background-size:cover;background-position:center bottom}
+.stage.painted{aspect-ratio:16/10}
+@media(max-width:700px){.stage.painted{aspect-ratio:4/3.4}}
+.stage .cat .sprite.sp-adult.slp{width:84%}
+.stage .cat .sprite.sp-kitten.slp{width:58%}
 .stage .cat.has-sprite{bottom:7%;display:flex;justify-content:center;align-items:flex-end}
 .stage .cat .sprite{display:block;height:auto;filter:drop-shadow(0 8px 6px rgba(60,30,10,.25));transform-origin:50% 100%;animation:breathe 3s ease-in-out infinite;user-select:none;-webkit-user-drag:none}
 .stage .cat .sprite.sp-kitten{width:64%}

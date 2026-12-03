@@ -39,6 +39,7 @@ for s in SETS:
 rooms = all((RAW / f'room-{t}.png').exists() for t in ('day', 'night'))
 if rooms:
     room('room-day'); room('room-night')
+# Chỉ những bộ có ảnh gốc mới được liệt kê; ảnh .webp cũ còn sót trong site/img không được dùng.
 cfg = {'sets': have, 'room': rooms, 'v': int(time.time())}
 (ROOT / 'site' / 'sprites.js').write_text('window.MUOP_SPRITES = ' + json.dumps(cfg) + ';\n')
 print(cfg)

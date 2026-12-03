@@ -40,6 +40,7 @@
   function room() {
     var s = game.state, night = game.isNight(), d = s.decor, season = game.season();
     var useImg = Art.SP.room;
+    $('stage').classList.toggle('painted', !!useImg);
     $('stage').style.backgroundImage = useImg ? 'url(img/room-' + (night ? 'night' : 'day') + '.webp?v=' + Art.SP.v + ')' : '';
     var sky = night ? '<rect x="40" y="26" width="150" height="120" fill="#24345e"/><circle cx="160" cy="54" r="12" fill="#fff6c8"/><circle cx="80" cy="50" r="1.6" fill="#fff"/><circle cx="110" cy="80" r="1.4" fill="#fff"/><circle cx="62" cy="96" r="1.2" fill="#fff"/>'
       : '<rect x="40" y="26" width="150" height="120" fill="#bfe3f2"/><circle cx="160" cy="54" r="14" fill="#ffd54f"/><ellipse cx="80" cy="66" rx="22" ry="8" fill="#fff"/><ellipse cx="96" cy="60" rx="14" ry="8" fill="#fff"/>';

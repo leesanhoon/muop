@@ -156,7 +156,7 @@
     var set = spriteSet(opts.stage, opts.form);
     if (!set) return '';
     var m = MOOD_IMG[opts.mood] || 'ok';
-    return '<img class="sprite sp-' + opts.stage + (opts.sick ? ' sick' : '') + '" src="img/' + set + '-' + m + '.webp?v=' + SP.v + '" alt="" draggable="false">' +
+    return '<img class="sprite sp-' + opts.stage + (opts.sick ? ' sick' : '') + (m === 'sleep' ? ' slp' : '') + '" src="img/' + set + '-' + m + '.webp?v=' + SP.v + '" alt="" draggable="false">' +
       (opts.sick ? '<svg class="sick-badge" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#fff" stroke="#3b2a20" stroke-width="3"/><path d="M14 20 h12 M20 14 v12" stroke="#e53935" stroke-width="5" stroke-linecap="round"/></svg>' : '') +
       (opts.mood === 'sleep' ? '<svg class="zzz" viewBox="0 0 60 60"><text x="10" y="40">z</text><text x="28" y="24">Z</text></svg>' : '');
   }
