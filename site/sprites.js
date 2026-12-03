@@ -1,1 +1,1 @@
-window.MUOP_SPRITES = {"sets": ["kitten", "mummim", "bui", "ngoan"], "room": true, "v": 1796329804};
+window.MUOP_SPRITES = {"sets": ["kitten", "lucsi", "mummim", "bui", "ngoan"], "room": true, "v": 1796330316};

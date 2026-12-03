@@ -37,13 +37,13 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .stage{background-size:cover;background-position:center bottom}
 .stage.painted{aspect-ratio:16/10}
 @media(max-width:700px){.stage.painted{aspect-ratio:4/3.4}}
-.stage .cat .sprite.sp-adult.slp{width:84%}
+.stage .cat .sprite.sp-adult.slp{width:80%}
 .stage .cat .sprite.sp-kitten.slp{width:58%}
 .stage .cat.has-sprite{bottom:7%;display:flex;justify-content:center;align-items:flex-end}
 .stage .cat .sprite{display:block;height:auto;filter:drop-shadow(0 8px 6px rgba(60,30,10,.25));transform-origin:50% 100%;animation:breathe 3s ease-in-out infinite;user-select:none;-webkit-user-drag:none}
 .stage .cat .sprite.sp-kitten{width:64%}
-.stage .cat .sprite.sp-teen{width:80%}
-.stage .cat .sprite.sp-adult{width:96%}
+.stage .cat .sprite.sp-teen{width:70%}
+.stage .cat .sprite.sp-adult{width:74%}
 .stage .cat .sprite.sick{filter:saturate(.55) brightness(.95) drop-shadow(0 8px 6px rgba(60,30,10,.25))}
 .stage .cat .sick-badge{position:absolute;right:14%;top:8%;width:40px;height:40px}
 .stage .cat .zzz{position:absolute;right:4%;top:0;width:70px;height:70px;overflow:visible}
@@ -62,7 +62,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .box-wiggle{animation:wiggle 1.6s ease-in-out infinite;transform-origin:100px 190px}
 @keyframes wiggle{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-3deg)}84%{transform:rotate(3deg)}92%{transform:rotate(-2deg)}}
 .poop{cursor:pointer}
-.bubble{position:absolute;left:50%;top:7%;transform:translateX(-50%);background:#fff;border-radius:16px;padding:9px 16px;font-weight:600;font-size:15px;box-shadow:0 3px 10px rgba(0,0,0,.1);max-width:80%;text-align:center}
+.bubble{z-index:3;position:absolute;left:50%;top:7%;transform:translateX(-50%);background:#fff;border-radius:16px;padding:9px 16px;font-weight:600;font-size:15px;box-shadow:0 3px 10px rgba(0,0,0,.1);max-width:80%;text-align:center}
 .bubble:after{content:'';position:absolute;left:50%;bottom:-9px;margin-left:-9px;border:9px solid transparent;border-top-color:#fff;border-bottom:0}
 .season{position:absolute;right:12px;top:12px;background:rgba(255,255,255,.9);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
 .fx{position:absolute;pointer-events:none;font-weight:800;color:var(--pink);font-size:20px;animation:fx 1s ease-out forwards}
